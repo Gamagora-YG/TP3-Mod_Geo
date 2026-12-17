@@ -6,6 +6,7 @@ public class OctreeNode
 {
 
     public List<OctreeObject> objects = new();
+    public List<OctreeObject> intersectedObjects = new();
 
     private static int nextId;
     public readonly int id;
@@ -62,6 +63,24 @@ public class OctreeNode
         this.objects.Add(octreeObject);
 
     }
+    public void AddIntersectedObject(OctreeObject octreeObject)
+    {
+
+        this.intersectedObjects.Add(octreeObject);
+
+    }
+    public void RemoveIntersectedObject(OctreeObject octreeObject)
+    {
+
+        this.intersectedObjects.Remove(octreeObject);
+
+    }
+    public int CountIntersectedObjects()
+    {
+
+        return this.intersectedObjects.Count;
+    
+    }
     public void Divide(int nbDivision)
     {
 
@@ -101,7 +120,7 @@ public class OctreeNode
         foreach (var obj in this.objects)
         {
 
-            if (obj.Intersects(this.bounds) && this.IsLeaf)
+            if (obj.Intersects(this) && this.IsLeaf)
             {
 
                 Gizmos.color = Color.red;

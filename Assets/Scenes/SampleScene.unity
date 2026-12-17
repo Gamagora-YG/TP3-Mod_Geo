@@ -579,6 +579,7 @@ MonoBehaviour:
   octreeRadius: 10
   minNodeSize: 1
   nbDivision: 1
+  intersectionMode: 0
 --- !u!4 &1256191501
 Transform:
   m_ObjectHideFlags: 0

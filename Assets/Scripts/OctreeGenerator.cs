@@ -11,17 +11,24 @@ public class OctreeGenerator : MonoBehaviour
     [Range(0, 10)]
     public int nbDivision = 5;
 
+    public bool intersectionMode = false;
+    public static bool intersectionModeStatic = false;
+
     private Octree ot;
 
 
     private void Awake()
     {
 
+        OctreeGenerator.intersectionModeStatic = this.intersectionMode;
+
         this.ot = new Octree(this.objects, this.minNodeSize, this.octreeRadius, this.nbDivision);
         
     }
     private void Update()
     {
+
+        OctreeGenerator.intersectionModeStatic = this.intersectionMode;
 
         this.ot = new Octree(this.objects, this.minNodeSize, this.octreeRadius, this.nbDivision);
 
