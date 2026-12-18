@@ -20,7 +20,11 @@ public class OctreeGenerator : MonoBehaviour
     public GameObject cubeStorage; // Will store our cubes in the hierarchy. (Able to move them all at once and making the hierarchy cleaner)
     public static GameObject cubeStorageStatic; // Accessing it from everywhere.
 
-    private Octree ot; // Our Octree.
+    public Octree ot; // Our Octree.
+
+    [Range(0, 255)]
+    public int potentialThreshold = 128;
+    public static int potentialThresholdStatic = 128;
 
 
     private void Awake()
@@ -29,6 +33,8 @@ public class OctreeGenerator : MonoBehaviour
         OctreeGenerator.intersectionModeStatic = this.intersectionMode;
         OctreeGenerator.displayGridStatic = this.displayGrid;
         OctreeGenerator.cubeStorageStatic = this.cubeStorage;
+
+        OctreeGenerator.potentialThresholdStatic = this.potentialThreshold;
 
         this.ot = new Octree(this.objects, this.minNodeSize, this.octreeRadius, this.nbDivision);
         
@@ -40,6 +46,8 @@ public class OctreeGenerator : MonoBehaviour
         OctreeGenerator.intersectionModeStatic = this.intersectionMode;
         OctreeGenerator.displayGridStatic = this.displayGrid;
         OctreeGenerator.cubeStorageStatic = this.cubeStorage;
+
+        OctreeGenerator.potentialThresholdStatic = this.potentialThreshold;
 
         // Uncommentate it if you need to see how it goes with gizmos and in real time.
         //this.ot = new Octree(this.objects, this.minNodeSize, this.octreeRadius, this.nbDivision);

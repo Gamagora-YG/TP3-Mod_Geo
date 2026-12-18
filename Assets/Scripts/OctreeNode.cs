@@ -5,7 +5,7 @@ using UnityEngine;
 public class OctreeNode
 {
 
-    private GameObject cube; // Holds our generated cube, null when no intersection.
+    public GameObject cube; // Holds our generated cube, null when no intersection.
 
     public List<OctreeObject> objects = new(); // Every Objects we want to represent in volume.
     public List<OctreeObject> intersectedObjects = new(); // Holds every Objects actually intersecting with the Node.
@@ -29,6 +29,7 @@ public class OctreeNode
     }
 
     private float minNodeSize;
+    public float potential = 0.0f;
 
 
     public OctreeNode(Bounds bounds, float  minNodeSize)
@@ -151,6 +152,8 @@ public class OctreeNode
                     this.cube.transform.localScale = this.bounds.size;
                     this.cube.transform.SetParent(OctreeGenerator.cubeStorageStatic.transform);
 
+                    this.potential = 255.0f;
+
                 }
                 
             }
@@ -175,5 +178,5 @@ public class OctreeNode
         }
 
     }
-    
+
 }
