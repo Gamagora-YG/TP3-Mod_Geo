@@ -5,8 +5,10 @@ using UnityEngine;
 public class OctreeNode
 {
 
-    public List<OctreeObject> objects = new();
-    public List<OctreeObject> intersectedObjects = new();
+    private GameObject cube; // Holds our generated cube, null when no intersection.
+
+    public List<OctreeObject> objects = new(); // Every Objects we want to represent in volume.
+    public List<OctreeObject> intersectedObjects = new(); // Holds every Objects actually intersecting with the Node.
 
     private static int nextId;
     public readonly int id;
@@ -37,6 +39,7 @@ public class OctreeNode
         this.bounds = bounds;
         this.minNodeSize = minNodeSize;
 
+        // We calculate the coordinates of every eventual child this node will have in case of a division.
         Vector3 newSize = this.bounds.size * 0.5f;
         Vector3 centerOffset = this.bounds.size * 0.25f;
         Vector3 parentCenter = this.bounds.center;
@@ -57,6 +60,7 @@ public class OctreeNode
     }
 
 
+    // Lists Managment Methods
     public void AddObject(OctreeObject octreeObject)
     {
 
@@ -81,10 +85,13 @@ public class OctreeNode
         return this.intersectedObjects.Count;
     
     }
+
+
+    // Recursive Method for the Octree.
     public void Divide(int nbDivision)
     {
 
-        if (nbDivision <= 0 || this.bounds.size.x <= this.minNodeSize)
+        if (nbDivision <= 0 || this.bounds.size.x <= this.minNodeSize) // Only divide if there's still division to make or if the leaf nodes are too small.
         {
 
             return;
@@ -110,28 +117,47 @@ public class OctreeNode
         }
 
     }
+
+
+    // Cube Generation Method.
     public void DrawNode()
     {
 
-        //Gizmos.color = Color.green;
-
-        //Gizmos.DrawWireCube(this.bounds.center, this.bounds.size);
-
-        foreach (var obj in this.objects)
+        if (OctreeGenerator.displayGridStatic) // If User checked the boolean in the Inspector. Will display Gizmos for every leaf.
         {
 
-            if (obj.Intersects(this) && this.IsLeaf)
+            Gizmos.color = Color.green;
+
+            Gizmos.DrawWireCube(this.bounds.center, this.bounds.size);
+
+        }
+
+        foreach (var obj in this.objects) // For every Object...
+        {
+
+            if (obj.Intersects(this) && this.IsLeaf) // We check intersection with this Node, only if the later is a leaf.
             {
+                //Uncommentate those two lines and commentate the following if to display the Volume representation with Gizmos. Those can be manipulated in Runtime if you also uncommentated the OctreeGenerator Update().
+                //Gizmos.color = Color.red;
 
-                Gizmos.color = Color.red;
+                //Gizmos.DrawCube(this.bounds.center, this.bounds.size);
 
-                Gizmos.DrawCube(this.bounds.center, this.bounds.size);
+                if (this.cube == null) // If intersection, we generate a cube, place and scale it according to this node. We only do so if there was not a cube on that node already.
+                {
+
+                    this.cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+
+                    this.cube.transform.position = this.bounds.center;
+                    this.cube.transform.localScale = this.bounds.size;
+                    this.cube.transform.SetParent(OctreeGenerator.cubeStorageStatic.transform);
+
+                }
                 
             }
 
         }
 
-        if (this.children != null)
+        if (this.children != null) // Recursive calls until leaf.
         {
 
             foreach (var child in this.children)

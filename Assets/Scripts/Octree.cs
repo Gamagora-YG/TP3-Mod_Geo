@@ -33,7 +33,7 @@ public class Octree
             
         }
 
-        this.root.Divide(nbDivision);
+        this.root.Divide(nbDivision); // We will divide our Octree a recursive amount of time according to the input of the user in the inspector.
 
     }
 
